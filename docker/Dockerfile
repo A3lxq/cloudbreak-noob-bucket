@@ -11,12 +11,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN mkdir -p /data /opt/seed
 
-COPY seed-public-assets/ /opt/seed/public-assets/
-COPY seed-backups/ /opt/seed/backups/
-COPY seed-private/ /opt/seed/private/
-COPY generate_flags.py /opt/generate_flags.py
-COPY s3server.py /opt/s3server.py
-COPY entrypoint.sh /opt/entrypoint.sh
+COPY docker/seed-public-assets/ /opt/seed/public-assets/
+COPY docker/seed-backups/ /opt/seed/backups/
+COPY docker/seed-private/ /opt/seed/private/
+COPY docker/generate_flags.py /opt/generate_flags.py
+COPY docker/s3server.py /opt/s3server.py
+COPY docker/entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh
 
 EXPOSE 22 9000
