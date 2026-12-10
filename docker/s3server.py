@@ -16,6 +16,7 @@ signature. Good enough for the challenge's actual security property
 (the private bucket is unreachable without the leaked credential);
 not a general-purpose S3 mock.
 """
+import mimetypes
 import os
 import re
 import socketserver
@@ -122,8 +123,16 @@ class Handler(BaseHTTPRequestHandler):
 
         with open(full_path, "rb") as f:
             data = f.read()
+        # Real S3 serves whatever Content-Type the uploader set; this
+        # mock never had any client set one, so it always answered
+        # application/octet-stream -- correct for a binary blob, but it
+        # meant an html object (e.g. a static site's index.html) could
+        # never render in a browser, only download. Guessing from the
+        # extension is a closer match to how a real bucket actually
+        # behaves and doesn't change a single byte of the stored object.
+        content_type = mimetypes.guess_type(full_path)[0] or "application/octet-stream"
         self.send_response(200)
-        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
