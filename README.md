@@ -19,6 +19,10 @@ The object storage is a small hand-rolled S3-compatible server
 were found to have been pulled from distribution entirely mid-project
 (`dl.min.io` now returns `410 Gone`), so this box doesn't depend on it.
 
+> "About ten minutes, and that was mostly spent finding the second
+> bucket nobody listed anywhere." — Dana Okafor's own note on Ticket
+> 1; see [`STORY.md`](STORY.md) for the full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -35,3 +39,7 @@ docker build -t ctf-boxes/cloudbreak-noob-bucket:latest .
 docker run -d -e CTF_SECRET=<any-string> -p 22:22 -p 9000:9000 \
     ctf-boxes/cloudbreak-noob-bucket:latest
 ```
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
